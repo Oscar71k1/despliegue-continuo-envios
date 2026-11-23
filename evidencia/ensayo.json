@@ -1,10 +1,10 @@
 {
   "publicacion": {
-    "revision": "9a6ab3b98c565cf78195a56a943818ee8c3deab1",
-    "utc": "2026-11-23T01:12:59.194798+00:00",
+    "revision": "02e64748868417eeeefcef465e60bf3bf7a18bfd",
+    "utc": "2026-11-23T01:14:08.306491+00:00",
     "resultado": "publicado",
-    "sha256": "3f49ae75a3d528f6baeda1969c677a596c98afcdbb064d4d6fc198a35fb6eb01",
-    "segundos": 1.126
+    "sha256": "468d9ce2f9aabe82cd9f49a17fef0fd59e23c70c5028e2074cd46c21c5df4274",
+    "segundos": 1.1
   },
   "consulta_http": "correcta",
   "ensayo_de_reversion": "Estado fuera de catálogo",
