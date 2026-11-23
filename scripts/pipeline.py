@@ -30,6 +30,7 @@ def ejecutar():
         registro = {"revision": revision, "utc": datetime.now(timezone.utc).isoformat()}
         try:
             datos = json.loads(git("show", revision+":app/envios.json"))
+            datos["codigo"] = git("show", revision+":app/consulta.py").decode("utf-8")
             datos["revision"] = revision
             raw = json.dumps(datos, ensure_ascii=False, sort_keys=True).encode()
             candidato = STATE/"liberacion"/(revision+".json")

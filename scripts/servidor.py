@@ -3,7 +3,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
 import json
 import time
+from functools import lru_cache
 from entorno import STATE
+
+@lru_cache(maxsize=4)
+def cargar_consulta(codigo):
+    espacio = {}
+    exec(compile(codigo, "app/consulta.py", "exec"), espacio)
+    return espacio["consultar"]
 
 class Handler(BaseHTTPRequestHandler):
     def __init__(self, *args, archivo, registro=None, **kwargs):
@@ -16,16 +23,8 @@ class Handler(BaseHTTPRequestHandler):
         codigo = 200
         try:
             datos = json.loads(self.archivo.read_bytes())
-            if self.path == "/salud":
-                cuerpo = {"listo": True, "revision": datos["revision"]}
-            elif self.path.startswith("/envios/"):
-                folio = self.path.removeprefix("/envios/")
-                cuerpo = next((e for e in datos["envios"] if e["folio"] == folio), None)
-                if cuerpo is None:
-                    codigo, cuerpo = 404, {"error": "Folio desconocido"}
-            else:
-                codigo, cuerpo = 404, {"error": "Ruta desconocida"}
-        except (OSError, ValueError, KeyError):
+            codigo, cuerpo = cargar_consulta(datos["codigo"])(self.path, datos)
+        except Exception:
             codigo, cuerpo = 503, {"error": "Versión no disponible"}
         raw = json.dumps(cuerpo, ensure_ascii=False).encode()
         self.send_response(codigo)
