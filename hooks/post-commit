@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+[ "$(git symbolic-ref --short -q HEAD || true)" = main ] || exit 0
+exec "$(git config release.python)" scripts/pipeline.py
